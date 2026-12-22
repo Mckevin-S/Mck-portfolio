@@ -11,10 +11,10 @@ export default function Page() {
   return (
     <main className="relative min-w-0">
       <Hero />
-      <About />
-      <Skills />
-      <Experience />
       <Projects />
+      <Experience />
+      <Skills />
+      <About />
       <Contact />
     </main>
   );

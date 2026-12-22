@@ -9,7 +9,7 @@ type SectionTitleProps = {
 export default function SectionTitle({ index, label, title }: SectionTitleProps) {
   return (
     <div className="mb-10 sm:mb-12 md:mb-16">
-      <div className="flex min-w-0 items-center gap-2 font-mono text-[11px] sm:gap-3 sm:text-sm">
+      <div className="flex min-w-0 items-center gap-2 font-mono text-xs sm:gap-3 sm:text-sm">
         <span className="shrink-0 text-primary">{index}.</span>
         <span className="min-w-0 break-words uppercase tracking-[0.16em] text-muted sm:tracking-[0.25em]">
           {label}

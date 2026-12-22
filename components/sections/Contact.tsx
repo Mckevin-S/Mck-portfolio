@@ -18,10 +18,10 @@ export default function Contact() {
   const { dict } = useLang();
 
   return (
-    <section id="contact" className="relative z-10 scroll-mt-24 py-14 sm:py-16 md:py-[120px]">
+    <section id="contact" className="relative z-10 scroll-mt-24 py-14 sm:py-16 md:py-24">
       <Container>
         <SectionTitle
-          index="05"
+          index="06"
           label={dict.contact.label}
           title={dict.contact.title}
         />

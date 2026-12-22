@@ -4,7 +4,7 @@ export const LANGS: Lang[] = ["fr", "en"];
 export const DEFAULT_LANG: Lang = "fr";
 export const LANG_COOKIE = "lang";
 
-export function isLang(value: string | undefined): value is Lang {
+export function isLang(value: string | null | undefined): value is Lang {
   return value === "fr" || value === "en";
 }
 

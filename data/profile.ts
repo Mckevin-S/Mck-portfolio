@@ -5,27 +5,29 @@ export const profile: Record<Lang, Profile> = {
   fr: {
     name: "Mckevin Kamguem",
     firstName: "Mckevin",
-    role: "Ingénieur logiciel",
+    role: "Développeur full-stack",
+    tagline: "Java / Spring Boot, React & DevOps",
     intro:
-      "Je conçois, développe et déploie des solutions logicielles complètes, robustes et hautement scalables. De l'analyse d'architecture au Cloud et DevOps, je transforme des problématiques complexes en produits performants et maintenables.",
-    bio: "Ingénieur logiciel passionné par l'architecture distribuée, les systèmes performants et le clean code. Spécialisé sur l'écosystème Java (Spring Boot), TypeScript (React / Next.js), Python et les pratiques modernes Cloud & DevOps (Docker, Kubernetes, Terraform, CI/CD). Rigoureux, autonome et orienté produit, j'accorde une attention méticuleuse à l'accessibilité, à la résilience et à l'expérience utilisateur.",
-    location: "France",
+      "Étudiant en Master 2 Architecture et Développement Logiciel à 3iL Ingénieurs, je développe des applications web et mobiles, de la conception de l'API jusqu'au déploiement.",
+    bio: "Je travaille surtout avec Java (Spring Boot) et React, et j'ai aussi réalisé des projets en Laravel, NestJS, React Native et FastAPI. J'ai fait trois stages en développement web au Cameroun, puis une mission freelance sur l'application mobile Zeradon. En Master, j'approfondis l'architecture logicielle, la conteneurisation et l'Infrastructure as Code.",
+    location: "Limoges, France",
     email: "kamguemmckevin@gmail.com",
     stats: [
-      { label: "Années d'expérience", value: "3+" },
+      { label: "Application mobile en production", value: "Zeradon" },
     ],
   },
   en: {
     name: "Mckevin Kamguem",
     firstName: "Mckevin",
-    role: "Software Engineer",
+    role: "Full-stack Developer",
+    tagline: "Java / Spring Boot, React & DevOps",
     intro:
-      "I architect, build, and deploy robust, high-performance, and scalable software solutions. From system architecture to Cloud & DevOps pipelines, I turn complex business challenges into resilient, maintainable products.",
-    bio: "Software Engineer passionate about distributed systems, software craftsmanship, and clean architecture. Specialized in Java (Spring Boot), TypeScript (React / Next.js), Python, and modern Cloud & DevOps tooling (Docker, Kubernetes, Terraform, CI/CD). Rigorous, autonomous, and product-focused, I maintain relentless attention to reliability, speed, and exceptional developer & user experience.",
-    location: "France",
+      "I'm a final-year Master's student in Software Architecture and Development at 3iL Ingénieurs. I build web and mobile applications, from API design to deployment.",
+    bio: "I mostly work with Java (Spring Boot) and React, and I have also built projects in Laravel, NestJS, React Native and FastAPI. I completed three web development internships in Cameroon, then a freelance assignment on the Zeradon mobile app. My Master's degree focuses on software architecture, containerization and Infrastructure as Code.",
+    location: "Limoges, France",
     email: "kamguemmckevin@gmail.com",
     stats: [
-      { label: "Years of experience", value: "3+" },
+      { label: "Mobile app in production", value: "Zeradon" },
     ],
   },
 };

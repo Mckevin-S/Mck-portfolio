@@ -25,7 +25,7 @@ export default function LanguageToggle({
             type="button"
             onClick={() => setLang(language)}
             aria-pressed={isActive}
-            className={`relative z-10 flex min-h-10 items-center gap-1 rounded-full px-3 py-1 font-mono text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+            className={`relative z-10 flex min-h-10 items-center gap-1 rounded-full px-3 py-1 font-mono text-xs font-medium transition-all duration-200 cursor-pointer ${
               isActive
                 ? "bg-primary text-on-primary font-bold shadow-sm"
                 : "text-muted hover:text-text"

@@ -28,7 +28,7 @@ function CodeLine({
   return (
     <div className="flex items-start gap-3">
       {num !== undefined && (
-        <span className="w-5 shrink-0 select-none text-right font-mono text-[11px] text-slate-500/70">
+        <span className="w-5 shrink-0 select-none text-right font-mono text-xs text-slate-500/70">
           {num}
         </span>
       )}
@@ -51,7 +51,7 @@ export default function Hero() {
   role: "${data.role}",
   location: "${data.location}",
   stack: ["Java (Spring Boot)", "React / Next.js", "Python (FastAPI)", "Docker"],
-  architecture: ["Clean Architecture", "REST & WebSockets", "CI/CD & IaC"],
+  devops: ["GitHub Actions", "Terraform", "Ansible"],
   focus: [${dict.hero.codeFocus.map((f) => `"${f}"`).join(", ")}],
 };
 `;
@@ -59,7 +59,7 @@ export default function Hero() {
   const stackText = `$ mck --profile
 ● Candidate: ${data.name}
 ● Role:      ${data.role}
-● Location:  France 🇫🇷 (Mobilité France / Remote)
+● Location:  ${data.location}
 ● Backend:   Java 21 (Spring Boot), PHP (Laravel), Python (FastAPI)
 ● Frontend:  React 19, Next.js, Vite, Tailwind CSS v4, Flutter
 ● Cloud/IaC: Docker, PostgreSQL, MySQL, Redis, Terraform, Ansible
@@ -104,7 +104,7 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="mb-6 inline-flex max-w-full items-start gap-2.5 rounded-2xl border border-secondary/40 bg-secondary/10 px-3 py-2 font-mono text-[11px] leading-relaxed text-secondary shadow-sm shadow-secondary/10 backdrop-blur-sm transition-all hover:border-secondary/60 sm:items-center sm:rounded-full sm:px-4 sm:py-1.5 sm:text-xs">
+          <div className="mb-6 inline-flex max-w-full items-start gap-2.5 rounded-2xl border border-secondary/40 bg-secondary/10 px-3 py-2 font-mono text-xs leading-relaxed text-secondary shadow-sm shadow-secondary/10 backdrop-blur-sm transition-all hover:border-secondary/60 sm:items-center sm:rounded-full sm:px-4 sm:py-1.5 sm:text-xs">
             <span className="relative flex h-2 w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-secondary opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-secondary" />
@@ -115,9 +115,16 @@ export default function Hero() {
           </div>
 
           <h1 className="font-display text-[clamp(2rem,8vw,3rem)] font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-[54px] lg:leading-[1.12]">
-            <span className="text-text">{data.role}</span>
+            <span className="text-text [&>span]:whitespace-nowrap">
+              {data.role.split(" ").map((word, i) => (
+                <React.Fragment key={word}>
+                  {i > 0 && " "}
+                  <span>{word}</span>
+                </React.Fragment>
+              ))}
+            </span>
             <span className="mt-2 block text-lg font-medium leading-snug text-muted sm:text-xl md:text-2xl">
-              Backend, Frontend & Architecture Cloud
+              {data.tagline}
             </span>
           </h1>
 
@@ -183,7 +190,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("profile.ts")}
-                  className={`rounded px-1.5 py-1 font-mono text-[10px] transition-colors cursor-pointer sm:px-2.5 sm:text-xs ${activeTab === "profile.ts"
+                  className={`rounded px-1.5 py-1 font-mono text-xs transition-colors cursor-pointer sm:px-2.5 sm:text-xs ${activeTab === "profile.ts"
                       ? "bg-primary/20 text-primary font-semibold"
                       : "text-muted hover:text-slate-200"
                     }`}
@@ -193,7 +200,7 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("stack.sh")}
-                  className={`rounded px-1.5 py-1 font-mono text-[10px] transition-colors cursor-pointer sm:px-2.5 sm:text-xs ${activeTab === "stack.sh"
+                  className={`rounded px-1.5 py-1 font-mono text-xs transition-colors cursor-pointer sm:px-2.5 sm:text-xs ${activeTab === "stack.sh"
                       ? "bg-primary/20 text-primary font-semibold"
                       : "text-muted hover:text-slate-200"
                     }`}
@@ -207,7 +214,7 @@ export default function Hero() {
                 type="button"
                 onClick={handleCopy}
                 aria-label={copied ? dict.hero.copiedCode : dict.hero.copyCode}
-                className="flex items-center gap-1 rounded border border-slate-700/70 bg-slate-800/80 px-2 py-1 font-mono text-[10px] text-slate-300 transition-colors hover:border-primary/50 hover:text-primary cursor-pointer sm:gap-1.5 sm:px-2.5 sm:text-[11px]"
+                className="flex items-center gap-1 rounded border border-slate-700/70 bg-slate-800/80 px-2 py-1 font-mono text-xs text-slate-300 transition-colors hover:border-primary/50 hover:text-primary cursor-pointer sm:gap-1.5 sm:px-2.5"
               >
                 {copied ? (
                   <>
@@ -256,7 +263,7 @@ export default function Hero() {
                   <span className="text-slate-200">[</span>
                   <span className="text-secondary">&quot;Spring Boot&quot;</span>
                   <span className="text-slate-400">, </span>
-                  <span className="text-secondary">&quot;Next.js&quot;</span>
+                  <span className="text-secondary">&quot;React&quot;</span>
                   <span className="text-slate-400">, </span>
                   <span className="text-secondary">&quot;FastAPI&quot;</span>
                   <span className="text-slate-400">, </span>
@@ -266,14 +273,14 @@ export default function Hero() {
                 </CodeLine>
                 <CodeLine num={5}>
                   {"  "}
-                  <span className="text-primary">architecture</span>
+                  <span className="text-primary">devops</span>
                   <span className="text-slate-400">:</span>{" "}
                   <span className="text-slate-200">[</span>
-                  <span className="text-secondary">&quot;Clean Architecture&quot;</span>
+                  <span className="text-secondary">&quot;GitHub Actions&quot;</span>
                   <span className="text-slate-400">, </span>
-                  <span className="text-secondary">&quot;CI/CD&quot;</span>
+                  <span className="text-secondary">&quot;Terraform&quot;</span>
                   <span className="text-slate-400">, </span>
-                  <span className="text-secondary">&quot;IaC&quot;</span>
+                  <span className="text-secondary">&quot;Ansible&quot;</span>
                   <span className="text-slate-200">]</span>
                   <span className="text-slate-400">,</span>
                 </CodeLine>
@@ -288,28 +295,28 @@ export default function Hero() {
                   <span className="text-slate-100 font-medium">mck --profile</span>
                 </CodeLine>
                 <CodeLine num={2}>
-                  <span className="text-slate-400">● Profil:    </span>
+                  <span className="text-slate-400">● {`${dict.hero.terminal.profile}:`.padEnd(11)}</span>
                   <span className="text-secondary font-semibold">{data.name}</span>
                 </CodeLine>
                 <CodeLine num={3}>
-                  <span className="text-slate-400">● Mobilité:  </span>
-                  <span className="text-slate-200">France (présentiel / hybride) & Remote</span>
+                  <span className="text-slate-400">● {`${dict.hero.terminal.mobility}:`.padEnd(11)}</span>
+                  <span className="text-slate-200">{dict.hero.terminal.mobilityValue}</span>
                 </CodeLine>
                 <CodeLine num={4}>
                   <span className="text-slate-400">● Backend:   </span>
-                  <span className="text-slate-200">Java 21 (Spring Boot), PHP (Laravel), Python</span>
+                  <span className="text-slate-200">Java (Spring Boot), PHP (Laravel), Python</span>
                 </CodeLine>
                 <CodeLine num={5}>
                   <span className="text-slate-400">● Frontend:  </span>
-                  <span className="text-slate-200">React 19, Next.js, Vite, Tailwind v4, Flutter</span>
+                  <span className="text-slate-200">React, Next.js, React Native, Tailwind</span>
                 </CodeLine>
                 <CodeLine num={6}>
                   <span className="text-slate-400">● Cloud/IaC: </span>
-                  <span className="text-slate-200">Docker, PostgreSQL, Terraform, Ansible, CI/CD</span>
+                  <span className="text-slate-200">Docker, GitHub Actions, Terraform, AWS</span>
                 </CodeLine>
                 <CodeLine num={7}>
                   <span className="text-primary">$</span>{" "}
-                  <span className="text-slate-300">prêt à échanger</span>
+                  <span className="text-slate-300">{dict.hero.terminal.ready}</span>
                   <span className="animate-caret text-primary">▍</span>
                 </CodeLine>
               </div>

@@ -9,6 +9,12 @@ import ThemeProvider from "../components/ui/ThemeProvider";
 import KineticBackground from "../components/ui/KineticBackground";
 import { LanguageProvider } from "../lib/language-context";
 import { getLang, LANG_COOKIE } from "../lib/i18n";
+import {
+  SITE_AUTHOR,
+  SITE_DESCRIPTION,
+  SITE_TITLE,
+  SITE_URL,
+} from "../lib/constants";
 
 const geist = Geist({
   variable: "--font-geist",
@@ -29,29 +35,32 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mckevin Kamguem - Ingénieur logiciel",
-  description:
-    "Portfolio de Mckevin Kamguem, Ingénieur logiciel. Applications web performantes et évolutives : React, Next.js, Node.js, TypeScript, PostgreSQL.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   keywords: [
-    "développeur",
+    "stage développeur full-stack",
     "développeur full-stack",
+    "Java",
+    "Spring Boot",
     "React",
     "Next.js",
-    "TypeScript",
-    "Node.js",
-    "portfolio",
+    "DevOps",
+    "Limoges",
   ],
-  authors: [{ name: "Mckevin Kamguem" }],
+  authors: [{ name: SITE_AUTHOR }],
+  alternates: { canonical: "/" },
   icons: {
     icon: "/images/logo.svg",
   },
   openGraph: {
-    title: "Mckevin Kamguem - Ingénieur logiciel",
-    description:
-      "Applications web performantes et évolutives : React, Next.js, Node.js, TypeScript, PostgreSQL.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
     type: "website",
     locale: "fr_FR",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default async function RootLayout({

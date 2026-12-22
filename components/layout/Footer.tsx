@@ -50,12 +50,12 @@ export default function Footer() {
 
         {/* Bottom row */}
         <div className="mt-5 flex flex-col items-center justify-between gap-3 border-t border-line/50 pt-5 md:flex-row">
-          <p className="text-center font-mono text-[10px] text-muted/60 md:text-left">
+          <p className="text-center font-mono text-xs text-muted/60 md:text-left">
             {dict.footer.rights}
           </p>
           <a
             href="#home"
-            className="font-mono text-[10px] text-muted/60 transition-colors hover:text-primary"
+            className="font-mono text-xs text-muted/60 transition-colors hover:text-primary"
           >
             ↑ {dict.footer.backToTop}
           </a>

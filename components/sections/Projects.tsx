@@ -11,10 +11,10 @@ export default function Projects() {
   const { lang, dict } = useLang();
 
   return (
-    <section id="projects" className="relative z-10 scroll-mt-24 py-14 sm:py-16 md:py-[120px]">
+    <section id="projects" className="relative z-10 scroll-mt-24 py-14 sm:py-16 md:py-24">
       <Container>
         <SectionTitle
-          index="04"
+          index="02"
           label={dict.projects.label}
           title={dict.projects.title}
         />

@@ -30,7 +30,7 @@ app/
 components/
   layout/                 # Navbar (glass + scroll spy), MobileMenu, Footer, LanguageToggle
   sections/               # Hero, About, Skills, Experience, Projects, Contact
-  projects/               # ProjectCard (style terminal), ProjectGrid
+  projects/               # ProjectCard, ProjectGrid, ArchitectureDiagram
   contact/                # ContactForm (client)
   ui/                     # Button, Badge, Container, SectionTitle, TerminalWindow, TimeGreeting, icons
 data/                     # contenu bilingue (fr/en) : profile, skills, projects, experience, social
@@ -45,6 +45,8 @@ Tout le contenu est centralisé dans `data/` (chaque fichier exporte `fr` et `en
 - `profile.ts` - nom, rôle, bio, email, stats
 - `skills.ts` - compétences par groupe
 - `projects.ts` - projets (stack, liens démo/source)
+  - `image: { src: "/images/projets/gusto.png", alt: "..." }` affiche une capture à la place du schéma
+  - `featured: true` affiche le projet en grand
 - `experience.ts` - parcours professionnel
 - `social.ts` - liens GitHub / LinkedIn / email
 

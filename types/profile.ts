@@ -7,6 +7,7 @@ export type Profile = {
   name: string;
   firstName: string;
   role: string;
+  tagline: string;
   intro: string;
   bio: string;
   location: string;
